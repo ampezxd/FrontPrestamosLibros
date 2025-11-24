@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Administración - Préstamos de Biblioteca</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>Administración - Préstamos</h1>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>Crear préstamo</h2>
+      <form id="create-form">
+        <label>ISBN
+          <input type="text" id="isbn" name="isbn" required maxlength="20" placeholder="978-...">
+        </label>
+
+        <label>Identificación usuario
+          <input type="text" id="identificacionUsuario" name="identificacionUsuario" required maxlength="20" placeholder="1098765432">
+        </label>
+
+        <label>Tipo de usuario
+          <select id="tipoUsuario" name="tipoUsuario">
+            <option value="1">1 - Usuario afiliado</option>
+            <option value="2">2 - Usuario empleado</option>
+            <option value="3">3 - Usuario invitado</option>
+          </select>
+        </label>
+
+        <div class="actions">
+          <button type="submit">Crear préstamo</button>
+          <button type="button" id="reset-create">Limpiar</button>
+        </div>
+      </form>
+
+      <div class="result" id="create-result"></div>
+    </section>
+
+    <section class="card">
+      <h2>Consultar préstamo por ID</h2>
+      <form id="get-form">
+        <label>UUID del préstamo
+          <input type="text" id="prestamoId" name="prestamoId" placeholder="4f6ce548-a1a3-41b6-a517-81d5f9d37533">
+        </label>
+        <div class="actions">
+          <button type="submit">Consultar</button>
+          <button type="button" id="reset-get">Limpiar</button>
+        </div>
+      </form>
+      <div class="result" id="get-result"></div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
